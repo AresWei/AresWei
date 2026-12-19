@@ -137,7 +137,7 @@ def banner(S, c, prs):
         o.append(T("pay for.", S.L - 3 + tw("people ", "disp", 58, -0.03), 300, "disp", 58, c["red"], track=-0.03))
         o.append(T("DESIGN-TRAINED  ·  WRITES CODE", S.L, 360, "mono", 20, c["dim"], track=0.04))
         o += stat_grid(S, c, hero, 432, row=168)
-        o.append(T("Formerly an architect. Drawn by AresWei, 2026.", S.L, 792, "reg", 22, c["sub"]))
+        o.append(T("Formerly an architect.", S.L, 792, "reg", 22, c["sub"]))
     else:
         H = 624
         o = frame(S, c, H, "SHEET 1 OF 3  ·  AI PRODUCT")
@@ -145,8 +145,8 @@ def banner(S, c, prs):
         o += [T(s, S.L - 4, 192 + i * 80, "disp", 72, c["red"] if i == 2 else c["ink"], track=-0.03)
               for i, s in enumerate(["I turn generative AI", "into products people", "pay for."])]
         o += title_block(S, c, S.cols[3], 72, S.colw - 36,
-                         [("DRAWN BY", ["AresWei"]), ("PRACTICE", ["Consumer AIGC", "Enterprise agents"]),
-                          ("BEFORE", ["Architecture, 4 yrs"]), ("REV", ["2026.12"])])
+                         [("PRACTICE", ["Consumer AIGC", "Enterprise agents"]),
+                          ("BEFORE", ["Architecture, 4 yrs"])])
         o += stat_grid(S, c, hero, 432)
     o.append("</svg>")
     return "\n".join(o), H
