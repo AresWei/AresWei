@@ -1,0 +1,37 @@
+name: Refresh profile cards
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: refresh-profile
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install fonttools==4.67.0
+      - run: python scripts/gen.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if the cards changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet assets; then
+            git add assets && git commit -m "Refresh profile cards" && git pull --rebase && git push
+          elif [ $(( $(date +%s) - $(git log -1 --format=%ct) )) -gt 4320000 ]; then
+            # GitHub turns off scheduled runs after 60 quiet days; keep this one alive
+            git commit --allow-empty -m "Keep the weekly refresh running" && git pull --rebase && git push
+          else
+            echo "No change"
+          fi
