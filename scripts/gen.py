@@ -176,7 +176,7 @@ def pipeline(S, c, y, cols, bw, bh=88):
 
 def textile(S, c):
     items = [("2 yrs", "embedded on-site"), ("50%+", "faster design cycle"),
-             ("100+", "people trained"), ("1 of 2", "PMs on the platform")]
+             ("100+", "people trained"), ("Core", "project manager")]
     if S.mobile:
         H = 1104
         o = frame(S, c, H, "SHEET 2/3")
