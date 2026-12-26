@@ -15,7 +15,7 @@ You can reach me at [areskennard@gmail.com](mailto:areskennard@gmail.com).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/case-textile-dark.svg">
-  <img alt="TC68 Textile Agent: an end-to-end AI platform for textile design, built on-site at a textile company. I led the AI design and production modules. Two years embedded, design cycle over 50% faster, 100+ people trained, one of two PMs." src="assets/case-textile-light.svg" width="100%">
+  <img alt="TC68 Textile Agent: an end-to-end AI platform for textile design, built on-site at a textile company. I led the AI design and production modules. Two years embedded, design cycle over 50% faster, 100+ people trained, core project manager." src="assets/case-textile-light.svg" width="100%">
 </picture>
 
 <picture>
